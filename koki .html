@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To my Koki</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      user-select: none;
+    }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ffe4ec, #ffd1e3, #fff0f5);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      overflow: hidden;
+      text-align: center;
+    }
+    .card {
+      background: rgba(255, 255, 255, 0.9);
+      padding: 45px 35px;
+      border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(233, 30, 99, 0.18);
+      max-width: 440px;
+      width: 90%;
+      position: relative;
+      z-index: 2;
+      backdrop-filter: blur(8px);
+    }
+    h1 {
+      color: #d81b60;
+      font-size: 2.2rem;
+      margin: 0 0 10px;
+    }
+    p.question {
+      color: #555;
+      font-size: 1.4rem;
+      margin: 0 0 32px;
+      font-weight: 500;
+    }
+    .buttons {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 20px;
+      min-height: 60px;
+    }
+    button {
+      border: none;
+      padding: 14px 34px;
+      font-size: 1.15rem;
+      font-weight: bold;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    #yesBtn {
+      background: linear-gradient(135deg, #ff4081, #e91e63);
+      color: white;
+      box-shadow: 0 8px 20px rgba(233, 30, 99, 0.35);
+    }
+    #yesBtn:hover {
+      transform: scale(1.1);
+      box-shadow: 0 12px 25px rgba(233, 30, 99, 0.45);
+    }
+    #noBtn {
+      background: #e0e0e0;
+      color: #555;
+      box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      position: relative;
+      z-index: 3;
+    }
+    .celebration-banner {
+      display: none;
+      position: fixed;
+      top: 25px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: linear-gradient(90deg, #ff4081, #ff9100, #ffd600, #ff4081);
+      background-size: 300% 100%;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 50px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      box-shadow: 0 10px 30px rgba(233, 30, 99, 0.35);
+      z-index: 10;
+      animation: gradientMove 3s linear infinite, popIn 0.5s ease;
+    }
+    @keyframes gradientMove {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 100% 50%; }
+    }
+    @keyframes popIn {
+      0% { transform: translateX(-50%) scale(0.5); opacity: 0; }
+      100% { transform: translateX(-50%) scale(1); opacity: 1; }
+    }
+    .celebration-msg {
+      display: none;
+      margin-top: 24px;
+      font-size: 1.45rem;
+      color: #d81b60;
+      font-weight: bold;
+      animation: bounce 1s infinite alternate;
+    }
+    @keyframes bounce {
+      from { transform: translateY(0); }
+      to { transform: translateY(-6px); }
+    }
+    .particle {
+      position: fixed;
+      top: -40px;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.9;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="celebration-banner" id="banner">
+    🎉 Yaaay! I knew it! ❤️✨
+  </div>
+
+  <div class="card">
+    <h1>To my Koki</h1>
+    <p class="question">Do you love me?</p>
+
+    <div class="buttons" id="btnGroup">
+      <button id="yesBtn">Yes</button>
+      <button id="noBtn">No</button>
+    </div>
+
+    <div class="celebration-msg" id="loveMsg">
+      I love you too, Koki! 💖🌟
+    </div>
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn = document.getElementById('noBtn');
+    const banner = document.getElementById('banner');
+    const loveMsg = document.getElementById('loveMsg');
+    const btnGroup = document.getElementById('btnGroup');
+
+    function moveNoButton() {
+      const padding = 20;
+      const maxX = window.innerWidth - noBtn.offsetWidth - padding;
+      const maxY = window.innerHeight - noBtn.offsetHeight - padding;
+
+      const randomX = Math.max(padding, Math.floor(Math.random() * maxX));
+      const randomY = Math.max(padding, Math.floor(Math.random() * maxY));
+
+      noBtn.style.position = 'fixed';
+      noBtn.style.left = randomX + 'px';
+      noBtn.style.top = randomY + 'px';
+    }
+
+    // يتحرك الزر عند مرور الماوس أو محاولة الضغط أو اللمس
+    noBtn.addEventListener('mouseenter', moveNoButton);
+    noBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+    noBtn.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      moveNoButton();
+    });
+
+    function createParticle() {
+      const emojis = ['❤️', '💖', '💕', '💗', '⭐', '🌟', '✨', '🎊', '🎉'];
+      const el = document.createElement('div');
+      el.className = 'particle';
+      el.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+
+      el.style.left = Math.random() * 100 + 'vw';
+      el.style.fontSize = (Math.random() * 24 + 18) + 'px';
+      el.style.animationDuration = (Math.random() * 2.5 + 2) + 's';
+
+      document.body.appendChild(el);
+
+      setTimeout(() => {
+        el.remove();
+      }, 4500);
+    }
+
+    let celebrationStarted = false;
+    yesBtn.addEventListener('click', () => {
+      banner.style.display = 'block';
+      loveMsg.style.display = 'block';
+      noBtn.style.display = 'none';
+      btnGroup.style.display = 'none';
+
+      if (!celebrationStarted) {
+        celebrationStarted = true;
+        // دفعة قوية أولاً
+        for (let i = 0; i < 60; i++) {
+          setTimeout(createParticle, i * 40);
+        }
+        // استمرار القلوب والنجوم
+        setInterval(createParticle, 120);
+      }
+    });
+  </script>
+
+</body>
+</html>
